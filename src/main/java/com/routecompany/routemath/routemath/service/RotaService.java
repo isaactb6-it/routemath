@@ -140,4 +140,19 @@ public class RotaService {
                 rota.getTempoCalculoMs(),
                 rota.getDataCalculo());
     }
+    // ===== Cole DENTRO da classe RotaService, junto dos métodos de histórico =====
+
+    /** EXCLUIR: apaga um cálculo do histórico. */
+    public void removerDoHistorico(Long id) {
+        if (!rotaRepository.existsById(id)) {
+            throw new RecursoNaoEncontradoException("Rota " + id + " não encontrada.");
+        }
+        rotaRepository.deleteById(id);
+    }
+
+    /** EXCLUIR: apaga o histórico inteiro. */
+    public void limparHistorico() {
+        rotaRepository.deleteAll();
+    }
+
 }
